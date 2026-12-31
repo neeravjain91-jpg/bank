@@ -2,6 +2,7 @@
 FastAPI REST API Endpoints for Bank Statement Table Extraction & Banking Analytics.
 """
 
+import hmac
 import os
 import time
 import tempfile
@@ -35,7 +36,7 @@ def verify_api_key(x_api_key: Optional[str] = Security(api_key_header)) -> Optio
     """
     expected_key = os.getenv("API_KEY", "").strip()
     if expected_key:
-        if not x_api_key or x_api_key != expected_key:
+        if not x_api_key or not hmac.compare_digest(x_api_key, expected_key):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid or missing API key in 'X-API-Key' header."

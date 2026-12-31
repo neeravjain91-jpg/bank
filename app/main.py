@@ -3,11 +3,27 @@ Main entry point for Bank Statement Table Extraction & Banking Analytics API.
 Built for the Bank Muscat BRD Series with FastAPI, scikit-learn, and Hugging Face Transformers.
 """
 
+import json
+import logging
 import os
-from fastapi import FastAPI
+import time
+from collections import deque
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from starlette.types import Scope, Receive, Send
 from app.api.endpoints import router as api_router
+
+logger = logging.getLogger("bank_extractor.api")
+_LATENCY_SAMPLES: deque[float] = deque(maxlen=500)
+
+
+def _compute_p95(samples: deque[float]) -> float:
+    if not samples:
+        return 0.0
+    ordered = sorted(samples)
+    idx = max(0, int(len(ordered) * 0.95) - 1)
+    return round(ordered[idx], 2)
 
 app = FastAPI(
     title="Bank Statement Table Extraction API",
@@ -44,6 +60,8 @@ class PrefixRewriteMiddleware:
 
 app.add_middleware(PrefixRewriteMiddleware)
 
+app.add_middleware(GZipMiddleware, minimum_size=500)
+
 # Enable CORS for banking analytics frontend clients
 raw_origins = os.getenv("ALLOWED_ORIGINS", "*")
 allowed_origins = [o.strip() for o in raw_origins.split(",") if o.strip()]
@@ -53,10 +71,46 @@ if not allowed_origins:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_credentials=True,
+    allow_credentials=("*" not in allowed_origins),
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def observability_and_security_headers(request: Request, call_next):
+    started = time.perf_counter()
+    response = await call_next(request)
+    duration_ms = round((time.perf_counter() - started) * 1000, 2)
+    _LATENCY_SAMPLES.append(duration_ms)
+
+    response.headers["X-Process-Time-Ms"] = str(duration_ms)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+
+    if request.url.path != "/health":
+        logger.info(
+            json.dumps({
+                "service": "bank-statement-api",
+                "method": request.method,
+                "path": request.url.path,
+                "status": response.status_code,
+                "duration_ms": duration_ms,
+            })
+        )
+    return response
+
+
+@app.get("/metrics", tags=["System"])
+def api_metrics():
+    """Return lightweight rolling latency telemetry including p95 API latency."""
+    return {
+        "service": "bank-statement-api",
+        "sample_count": len(_LATENCY_SAMPLES),
+        "p95_latency_ms": _compute_p95(_LATENCY_SAMPLES),
+        "avg_latency_ms": round(sum(_LATENCY_SAMPLES) / len(_LATENCY_SAMPLES), 2) if _LATENCY_SAMPLES else 0.0,
+    }
 
 # Include API endpoints at root and subpath prefixes for flexible deployment routing
 app.include_router(api_router)
