@@ -25,6 +25,24 @@ def test_balance_reconciliation_pass():
     assert res.net_change == 40.0
 
 
+def test_decimal_precision_cents_reconciliation():
+    """Verify that multiple fractional decimal amounts (e.g., $0.10, $0.20, $0.70) do not suffer from float representation drift."""
+    txns = [
+        Transaction(date="2025-03-01", description="Micro Deposit 1", amount=0.10, direction="credit", balance=100.10),
+        Transaction(date="2025-03-02", description="Micro Deposit 2", amount=0.20, direction="credit", balance=100.30),
+        Transaction(date="2025-03-03", description="Micro Deposit 3", amount=0.70, direction="credit", balance=101.00),
+    ]
+    res = validate_statement_balances(
+        transactions=txns,
+        opening_balance=100.0,
+        reported_closing_balance=101.00
+    )
+    assert res.reconciled is True
+    assert res.discrepancy_count == 0
+    assert res.total_credits == 1.00
+    assert res.net_change == 1.00
+
+
 def test_balance_reconciliation_discrepancy_detected():
     # Transaction 2 has an incorrect balance of 1020 instead of 1050
     txns = [
