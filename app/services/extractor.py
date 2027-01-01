@@ -109,7 +109,8 @@ class StatementExtractorService:
             transactions=transactions,
             opening_balance=op_bal,
             reported_closing_balance=cl_bal,
-            account_type=account_type
+            account_type=account_type,
+            currency_decimals=profile.currency_decimals,
         )
 
         proc_time = round(time.time() - t_start, 4)

@@ -81,3 +81,23 @@ def test_extract_embedded_date_and_description():
     d, desc = extract_embedded_date_and_description(text)
     assert d == "2025-01-21"
     assert desc == "UBER COURSE NYC"
+
+
+def test_normalize_amount_malformed_tokens():
+    assert normalize_amount_str("") is None
+    assert normalize_amount_str("   ") is None
+    assert normalize_amount_str(None) is None  # type: ignore[arg-type]
+    assert normalize_amount_str("OMR") is None
+    assert normalize_amount_str("...") is None
+    assert normalize_amount_str("12.34.56") is None
+    assert normalize_amount_str("NaN") is None
+
+
+def test_parse_date_malformed_and_invalid_calendar_tokens():
+    assert parse_date_to_iso("") is None
+    assert parse_date_to_iso("   ") is None
+    assert parse_date_to_iso("not-a-date") is None
+    assert parse_date_to_iso("32/13/2025") is None
+    assert parse_date_to_iso("2025-02-30") is None
+    assert parse_date_to_iso("99/99", default_year=2025) is None
+    assert parse_date_to_iso("31 Feb 2025") is None
