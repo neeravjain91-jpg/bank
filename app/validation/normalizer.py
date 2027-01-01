@@ -5,6 +5,7 @@ Data normalization for banking statements:
 - Direction derivation (debit vs credit).
 """
 
+import math
 import re
 from datetime import datetime
 from typing import Optional, Tuple, Dict, Any
@@ -69,7 +70,17 @@ def normalize_amount_str(
 
     try:
         amt = float(val)
+        if not math.isfinite(amt):
+            return None
         return -amt if is_negative else amt
+    except ValueError:
+        return None
+
+
+def _format_valid_iso_date(year: int, month: int, day: int) -> Optional[str]:
+    """Validate calendar date components and return ISO YYYY-MM-DD, or None if invalid."""
+    try:
+        return datetime(year, month, day).strftime("%Y-%m-%d")
     except ValueError:
         return None
 
@@ -96,7 +107,7 @@ def parse_date_to_iso(
         # Handle Buddhist Era
         if y > 2400:
             y -= 543
-        return f"{y:04d}-{m:02d}-{d:02d}"
+        return _format_valid_iso_date(y, m, d)
 
     # DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY
     dmy_match = re.match(r"^(\d{1,2})[/\-\.](\d{1,2})[/\-\.](\d{2,4})$", s)
@@ -120,13 +131,13 @@ def parse_date_to_iso(
         else:
             # standard default: Day first (DD/MM/YYYY)
             d, m, y = part1, part2, part3
-        return f"{y:04d}-{m:02d}-{d:02d}"
+        return _format_valid_iso_date(y, m, d)
 
     # MM/DD (partial year - e.g. bsb-002)
     md_match = re.match(r"^(\d{1,2})/(\d{1,2})$", s)
     if md_match:
         m, d = int(md_match.group(1)), int(md_match.group(2))
-        return f"{default_year:04d}-{m:02d}-{d:02d}"
+        return _format_valid_iso_date(default_year, m, d)
 
     # Text month formats: e.g. '27 Jun', '1 Jul', '22 mei', '21 janv. 25', '21 janv 2025'
     text_date_pattern = r"^(\d{1,2})\s+([a-zA-Z\.\u00C0-\u017F]+)(?:\s+(\d{2,4}))?$"
@@ -152,7 +163,7 @@ def parse_date_to_iso(
                     y -= 543
             else:
                 y = default_year
-            return f"{y:04d}-{m:02d}-{d:02d}"
+            return _format_valid_iso_date(y, m, d)
 
     return None
 

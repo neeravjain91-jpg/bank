@@ -51,8 +51,16 @@ data/bankstatemently_benchmark/datasets/intermediate/
 data/bankstatemently_benchmark/datasets/advanced/
 *.parquet
 *.pt
+*.pth
+*.pkl
+*.joblib
 *.bin
 *.safetensors
+*.h5
+*.onnx
+*.zip
+*.tar.gz
+*.7z
 data/models_cache/
 dist/
 .vercel
