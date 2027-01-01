@@ -275,11 +275,14 @@ docker run -p 8000:8000 --env-file .env bank-statement-extractor:latest
 ```
 
 ### Live Cloud Deployment (Vercel Serverless)
-The service is deployed live on Vercel as a serverless ASGI application:
-- **Production URL**: `https://mayank-ten-indol.vercel.app`
+The service is deployed live on Vercel (both backend API and React frontend dashboard):
+- **Live Frontend Web App**: `https://bank-statement-analytics-nine.vercel.app` (Deployment ID: `dpl_2QcDk3Zzcm8r6J9aFxaHe9efW6Tx`)
+- **Backend Production URL**: `https://mayank-ten-indol.vercel.app` (Deployment ID: `dpl_75ah4h7vY73TZWRJpTHJzUHShJZT`)
+- **Swagger UI Docs**: `https://mayank-ten-indol.vercel.app/docs`
 - **Health Check**: `https://mayank-ten-indol.vercel.app/health`
 - **Supported Profiles**: `https://mayank-ten-indol.vercel.app/profiles`
-- **Architecture**: Vercel Python 3.12 Serverless Function via `api/index.py` and `vercel.json` rewrites. Read-only filesystem hardened, optimized lightweight ML stack (< 1 MB bundle, sub-second execution).
+- **Author**: Neerav Jain
+- **Architecture**: Vercel Python Serverless Function via `api/index.py` and `vercel.json` rewrites for backend; Vite + React 19 static SPA for frontend.
 
 To run live cloud verification against the Vercel deployment:
 ```bash

@@ -1,5 +1,6 @@
 # Statement Extractor — Bank Statement Table Extraction & Banking Analytics Dashboard
 
+[![Live App](https://img.shields.io/badge/Live%20Frontend-Vercel%20READY-0E7C86.svg)](https://bank-statement-analytics-nine.vercel.app)
 [![Production Backend](https://img.shields.io/badge/Production%20Backend-READY%20(200%20OK)-teal.svg)](https://mayank-ten-indol.vercel.app/health)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-cyan.svg)](https://react.dev/)
@@ -56,7 +57,9 @@ A single-page fintech application recreating the Statement Extractor dashboard d
 ## Backend Integration & Data Contract
 
 ### Target Endpoints
-- Base URL: `https://mayank-ten-indol.vercel.app` (Canonical warmed production alias)
+- Live Frontend App: `https://bank-statement-analytics-nine.vercel.app`
+- Backend Base URL: `https://mayank-ten-indol.vercel.app` (Canonical warmed production alias)
+- Author: **Neerav Jain**
 - Fallback Base URL: `http://127.0.0.1:8000` (Local FastAPI server)
 - `GET /health`: Returns service health status, ML line classifier, NLP categorizer, and supported profiles count.
 - `GET /profiles`: Returns supported bank profile schemas and date/currency configurations.

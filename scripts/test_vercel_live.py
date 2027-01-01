@@ -2,6 +2,7 @@
 Verification script for live Vercel deployment of Bank Statement Table Extraction & Banking Analytics
 Production URL: https://mayank-ten-indol.vercel.app
 """
+import os
 import sys
 import json
 import requests

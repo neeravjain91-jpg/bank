@@ -315,11 +315,11 @@ add_card(s11, 0.8, 1.8, 5.6, 5.0, "FastAPI REST Controller Architecture", [
     "Dual Output Modality: Content negotiation supports application/json or text/csv download."
 ])
 add_card(s11, 6.8, 1.8, 5.6, 5.0, "Vercel Serverless Cloud Infrastructure", [
-    "Production URL: https://mayank-ten-indol.vercel.app (ID: dpl_H8jWXxBDeKywhJ88ozXcwC5dUWnE).",
-    "Deployment Metadata: Commit 8277616 | Status: Ready | Bundle: 66.01 MB | Date: Oct 28, 2026.",
+    "Backend API: https://mayank-ten-indol.vercel.app (ID: dpl_75ah4h7vY73TZWRJpTHJzUHShJZT).",
+    "Frontend App: https://bank-statement-analytics-nine.vercel.app (ID: dpl_2QcDk3Zzcm8r6J9aFxaHe9efW6Tx).",
+    "Deployment Metadata: Commit 3c5c7f7 | Status: Ready | Bundle: 112.1 MB | Verified: Jan 1, 2027.",
     "ASGI Rewrite Middleware: PrefixRewriteMiddleware transparently handles /api/index routing.",
-    "Edge Runtime Diagnostic: Edge cold-start bounded by Lambda 512MB /tmp quota during wheel extraction.",
-    "Container Parity: Standalone Docker (Dockerfile) provides persistent storage with 100% test success."
+    "CORS & Security: Verified /health, /profiles, /docs, /redoc, /metrics, /extract, /categorize (HTTP 200)."
 ])
 
 # ==================== SLIDE 12: Testing & Quantitative Benchmark Results ====================
@@ -389,7 +389,7 @@ add_card(s15, 0.8, 1.8, 11.6, 5.0, "Project Summary & Deliverable Readiness", [
     "Enterprise Compliance: Built according to Bank Muscat BRD Series standards with full support for OMR 3-decimal currency and bilingual headers.",
     "Rigorous Verification: 41 automated pytest cases passed (100%); 106-transaction extraction benchmark evaluated (100% F1 on dev suite).",
     "High-Performance ML: Lightweight scikit-learn models achieve 0.29 ms/txn categorization without cloud LLM privacy risks.",
-    "Live Production Deployment: Deployed and verified on Vercel Serverless (https://mayank-ten-indol.vercel.app) with 7/7 live checks passing.",
+    "Live Production Deployment: Backend (https://mayank-ten-indol.vercel.app) & Frontend (https://bank-statement-analytics-nine.vercel.app) live and verified on Vercel (7/7 checks passing).",
     "Complete Submission Deliverable: Final report (DOCX + PDF), presentation (PPTX), clean source ZIP (138 files, 0.45 MB), demonstration guide, and test evidence packaged in HCL_4th_Year_Submission/.",
     "Thank you. Ready for Examination & Viva Voce Q&A."
 ], border_color=COLOR_CYAN)
